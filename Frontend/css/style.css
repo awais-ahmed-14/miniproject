@@ -1,0 +1,314 @@
+/* ==========================================================================
+   style.css
+   Common, reusable styles for the AI-Based Legal Decision Support System.
+   Design language: "courthouse green" — deep forest-green brand panels,
+   warm cream working surfaces, classic serif headings.
+   Load order on every page: style.css -> responsive.css -> animations.css
+   ========================================================================== */
+
+:root {
+  /* Brand palette — "courthouse green" */
+  --color-forest: #16281f;
+  --color-forest-deep: #0e1a13;
+  --color-forest-soft: #1f3628;
+  --color-sage: #d7e4d2;
+  --color-sage-muted: #9db79b;
+
+  --color-cream: #f5f2ea;
+  --color-cream-card: #ffffff;
+  --color-rule-cream: #e6e1d3;
+  --color-icon-bg: #dfead9;
+
+  --color-heading: #1f3626;
+  --color-body-muted: #62705f;
+  --color-body-muted-dark: #a9c0a7;
+
+  --color-button: #1f3d2c;
+  --color-button-hover: #16301f;
+
+  --color-success: #2f6b45;
+  --color-error: #a5333c;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 24px 48px -20px rgba(22, 40, 31, 0.28);
+  --shadow-modal: 0 40px 80px -30px rgba(14, 26, 19, 0.55);
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-heading);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.text-muted-on-cream { color: var(--color-body-muted); }
+.text-muted-on-forest { color: var(--color-body-muted-dark); }
+
+/* Primary call-to-action button, used across auth + dashboard pages */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background-color: var(--color-button);
+  color: #fdfcf8;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--color-button);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out-soft), transform 0.15s var(--ease-out-soft);
+}
+.btn-primary:hover { background-color: var(--color-button-hover); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Role-selection card (Client / Lawyer / Admin) */
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--color-cream-card);
+  border: 1px solid var(--color-rule-cream);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.4rem 1.6rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);
+}
+.role-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 55px -22px rgba(22, 40, 31, 0.32);
+}
+.role-card__icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background-color: var(--color-icon-bg);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.1rem;
+}
+.role-card__icon svg { width: 34px; height: 34px; }
+.role-card__title {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 1.3rem;
+  color: var(--color-heading);
+  margin-bottom: 0.6rem;
+}
+.role-card__desc {
+  font-size: 0.88rem; line-height: 1.55;
+  color: var(--color-body-muted);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+/* Compact role selector (used inline inside the register form) */
+.role-chip-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.role-chip { cursor: pointer; }
+.role-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.role-chip__pill {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.6rem 0.5rem;
+  border: 1.5px solid var(--color-rule-cream);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--color-body-muted);
+  text-align: center;
+  transition: border-color 0.2s var(--ease-out-soft), color 0.2s var(--ease-out-soft),
+    background-color 0.2s var(--ease-out-soft);
+}
+.role-chip input:checked + .role-chip__pill {
+  border-color: var(--color-button);
+  color: var(--color-heading);
+  background-color: var(--color-icon-bg);
+}
+.role-chip input:focus-visible + .role-chip__pill {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+
+/* Checkbox + label row (remember me, agree to terms, etc.) */
+.checkbox-line {
+  display: flex; align-items: flex-start; gap: 0.55rem;
+  font-size: 0.85rem; color: var(--color-body-muted);
+  cursor: pointer;
+}
+.checkbox-line input { margin-top: 0.2rem; accent-color: var(--color-button); }
+
+/* "OR" divider */
+.divider {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--color-body-muted);
+  font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: ""; flex: 1; height: 1px; background-color: var(--color-rule-cream);
+}
+
+/* Google sign-in button */
+.btn-google {
+  display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+  width: 100%; padding: 0.8rem 1.5rem;
+  background-color: var(--color-cream-card);
+  color: var(--color-heading);
+  font-weight: 600; font-size: 0.92rem;
+  border: 1px solid var(--color-rule-cream);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out-soft), box-shadow 0.2s var(--ease-out-soft);
+}
+.btn-google:hover {
+  border-color: #c9c2ac;
+  box-shadow: 0 10px 24px -16px rgba(22, 40, 31, 0.35);
+}
+
+/* Footer links row */
+.footer-links {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.9rem; flex-wrap: wrap;
+  font-size: 0.82rem; color: var(--color-body-muted);
+}
+.footer-links a {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s var(--ease-out-soft);
+}
+.footer-links a:hover { color: var(--color-heading); }
+.footer-links__divider { color: var(--color-rule-cream); }
+
+/* Form fields (used inside the sign-in modal, and on register.html) */
+.field { position: relative; margin-bottom: 1.4rem; }
+.field__label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-body-muted); margin-bottom: 0.4rem;
+}
+.field__input {
+  width: 100%; padding: 0.7rem 0.85rem;
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-rule-cream);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 0.96rem;
+  color: var(--color-heading);
+  transition: border-color 0.2s var(--ease-out-soft);
+}
+.field__input::placeholder { color: #a7a08d; }
+.field__input:focus { border-color: var(--color-button); outline: none; }
+.field--error .field__input { border-color: var(--color-error); }
+.field__error { display: none; margin-top: 0.4rem; font-size: 0.78rem; color: var(--color-error); }
+.field--error .field__error { display: block; }
+.field__toggle {
+  position: absolute; right: 0.85rem; top: 2.15rem;
+  background: none; border: none; cursor: pointer;
+  color: var(--color-body-muted);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+}
+.field__toggle:hover { color: var(--color-heading); }
+
+/* Inline form message banner */
+.form-banner {
+  display: none; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 0.9rem; border-radius: var(--radius-sm);
+  font-size: 0.83rem; margin-bottom: 1.2rem;
+}
+.form-banner.is-visible { display: flex; }
+.form-banner--error {
+  background-color: rgba(165, 51, 60, 0.1);
+  color: var(--color-error);
+  border: 1px solid rgba(165, 51, 60, 0.25);
+}
+.form-banner--success {
+  background-color: rgba(47, 107, 69, 0.1);
+  color: var(--color-success);
+  border: 1px solid rgba(47, 107, 69, 0.25);
+}
+
+/* Loading spinner inside buttons */
+.spinner {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(253, 252, 248, 0.35);
+  border-top-color: #fdfcf8;
+  display: none;
+}
+.is-loading .spinner { display: inline-block; animation: spin 0.7s linear infinite; }
+.is-loading .btn-primary__label { opacity: 0.85; }
+
+/* Modal (role-specific sign-in dialog) */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background-color: rgba(14, 26, 19, 0.55);
+  display: none; align-items: center; justify-content: center;
+  padding: 1.25rem; z-index: 200;
+}
+.modal-overlay.is-open { display: flex; }
+.modal-card {
+  background-color: var(--color-cream-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  width: 100%; max-width: 26rem;
+  padding: 2.25rem 2rem 2rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: none; background-color: var(--color-cream);
+  color: var(--color-heading); font-size: 1.1rem; line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color 0.2s var(--ease-out-soft);
+}
+.modal-close:hover { background-color: var(--color-icon-bg); }
+.modal-role-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-body-muted); margin-bottom: 0.6rem;
+}
+
+/* Toast notifications */
+.toast-stack {
+  position: fixed; top: 1.25rem; right: 1.25rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  z-index: 300;
+}
+.toast {
+  font-family: var(--font-body); font-size: 0.85rem;
+  padding: 0.75rem 1rem; border-radius: var(--radius-sm);
+  background-color: var(--color-forest); color: #fdfcf8;
+  box-shadow: var(--shadow-card); max-width: 280px;
+}
+.toast--success { border-left: 3px solid #6fcf97; }
+.toast--error { border-left: 3px solid #eb8f96; }

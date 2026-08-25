@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+Backend/node_modules/
+
+# Environment variables / secrets
+.env
+Backend/.env
+*.env.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Build output
+dist/
+build/
+
+# Uploaded files (runtime, not source)
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+
+# Database backups
+Database/backups/*
+!Database/backups/.gitkeep

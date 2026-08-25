@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mt6zoiz93lhjm6",
+    "name": "ANAS",
+    "email": "anas@gmail.com`",
+    "passwordHash": "$2a$10$ejarPwncoonH8.92TeuQdOFizU6BIgpQ8Zv2vNHLE5GLOWteQ.0bq",
+    "role": "client",
+    "createdAt": "2026-08-24T08:43:45.813Z"
+  },
+  {
+    "id": "mt6zr00va4dqgx",
+    "name": "rehan",
+    "email": "rehan@gmail.com",
+    "passwordHash": "$2a$10$eo6wklsLK2GKDpJjhYsvaulhySMYkLSylvY3Sso3QvKBqaD9I6xIC",
+    "role": "client",
+    "createdAt": "2026-08-24T08:45:41.216Z"
+  },
+  {
+    "id": "mt8be47uiobrec",
+    "name": "anas",
+    "email": "anas@gmail.com",
+    "passwordHash": "$2a$10$hkiQ/I7i5lgutTAheyUdiOlyJjtStfJq876Pk7HY28D.s6q78wkIO",
+    "role": "client",
+    "createdAt": "2026-08-25T06:59:21.690Z"
+  }
+]

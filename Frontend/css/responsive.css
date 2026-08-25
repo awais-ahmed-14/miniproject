@@ -1,0 +1,35 @@
+/* ==========================================================================
+   responsive.css
+   Shared responsive rules for the custom component classes in style.css
+   that Tailwind's utility classes can't reach.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .auth-layout {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto 1fr;
+  }
+  .auth-layout__brand {
+    min-height: 0 !important;
+    padding: 3rem 2rem !important;
+  }
+  .auth-layout__brand .brand-illustration {
+    max-width: 320px;
+    margin: 2rem auto 0;
+  }
+  .auth-layout__form {
+    padding: 3rem 1.5rem 3rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .role-cards {
+    grid-template-columns: 1fr !important;
+  }
+  .auth-layout__form {
+    padding: 2.5rem 1.25rem 2.5rem !important;
+  }
+  .modal-card {
+    padding: 2rem 1.4rem 1.75rem;
+  }
+}

@@ -1,0 +1,7 @@
+-- schema.sql
+-- Status: NOT YET IMPLEMENTED
+-- Table definitions (users, cases, predictions, similar_cases, sections, etc.)
+-- for the AI-Based Legal Decision Support System will be added here once
+-- the database design is finalized.
+--
+-- To be implemented later.

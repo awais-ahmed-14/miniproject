@@ -1,0 +1,5 @@
+-- seed.sql
+-- Status: NOT YET IMPLEMENTED
+-- Sample/seed data for local development and demos will be added here.
+--
+-- To be implemented later.
